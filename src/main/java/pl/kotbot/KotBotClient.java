@@ -51,14 +51,13 @@ public class KotBotClient implements ClientModInitializer {
             return;
         }
 
-        Vec3d playerPos = client.player.getPos();
+        Vec3d playerPos = new Vec3d(client.player.getX(), client.player.getY(), client.player.getZ());
         Vec3d blockCenter = Vec3d.ofCenter(target);
         double distance = playerPos.distanceTo(blockCenter);
 
         if (distance > 4.2) {
             client.options.forwardKey.setPressed(true);
             client.options.sprintKey.setPressed(false);
-            client.player.getLookControl(); // no-op placeholder; rotation is handled below
             double dx = blockCenter.x - playerPos.x;
             double dz = blockCenter.z - playerPos.z;
             float yaw = (float)(Math.toDegrees(Math.atan2(dz, dx)) - 90.0);
